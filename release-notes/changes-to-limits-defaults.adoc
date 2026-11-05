@@ -29,6 +29,23 @@ TIP: Vous devriez consulter les détails disponibles dans l'outil NetApp Hardwar
 | Fonctionnalité | Modification de la limite | Modifié dans la version 
 
 
+| SnapMirror active sync pour NAS  a| 
+SnapMirror active sync pour NAS augmente le nombre de volumes pris en charge à 600 pour les plateformes AFX (4 x 4).
+| ONTAP 9.20.1 
+
+
+| SnapMirror synchrone  a| 
+SnapMirror synchrone augmente le nombre de volumes pris en charge de 400 à 600 pour les plateformes AFX.
+| ONTAP 9.20.1 
+
+
+| Volumes FlexCache®  a| 
+Le nombre de volumes FlexCache pris en charge passe à 2500 par nœud et à 5000 par paire haute disponibilité lorsqu'on utilise un constituant par volume.
+
+Le nombre de volumes FlexCache que vous pouvez créer à partir d'un volume d'origine passe à 200, et le nombre de caches de write-back par origine passe à 50.
+| ONTAP 9.20.1 
+
+
 | Nœuds par cluster  a| 
 Vous pouvez étendre votre cluster AFX jusqu'à 32 nœuds. Cela vous permet d'adapter votre système de stockage AFX à la croissance de vos charges de travail et applications. Veuillez noter que la prise en charge de 32 nœuds offre un ensemble de fonctionnalités limitées ; consultez votre équipe de compte NetApp pour plus de détails.
 | ONTAP 9.19.1 

@@ -1,0 +1,340 @@
+---
+sidebar: sidebar 
+permalink: release-notes/whats-new-9201.html 
+keywords: 'afx, release notes, what"s new, 9.20.1' 
+summary: Découvrez les nouvelles fonctionnalités incluses dans ONTAP 9.20.1 et disponibles avec votre système de stockage AFX. 
+---
+= Nouveautés d'ONTAP 9.20.1 pour les systèmes de stockage AFX
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ../media/
+
+
+[role="lead"]
+Découvrez les nouvelles fonctionnalités incluses dans ONTAP 9.20.1 et disponibles avec votre système de stockage AFX.
+
+
+NOTE: Plusieurs nouvelles fonctionnalités sont disponibles pour AFX avec ONTAP 9.20.1. Certaines d’entre elles sont spécifiques à AFX, tandis que beaucoup d’autres sont issues d’une base de produits commune partagée. En plus d’examiner les fonctionnalités AFX décrites ci-dessous, vous devriez également consulter https://docs.netapp.com/us-en/ontap/release-notes/whats-new-9201.html["Nouveautés d'ONTAP 9.20.1"^].
+
+
+
+[[data-protection]]
+== Protection des données
+
+[cols="30%,70%"]
+|===
+| Mise à jour | Description 
+
+
+ a| 
+Réplication d’un groupe de cohérence source non-SnapLock vers un groupe de cohérence de destination SnapLock pour SnapVault
+ a| 
+Vous pouvez répliquer à partir d’un groupe de cohérence source non-SnapLock vers un groupe de cohérence de destination SnapLock pour SnapVault. SnapLock pour SnapVault protège les groupes de cohérence répliqués contre toute suppression accidentelle ou malveillante.
+
+
+
+ a| 
+Limites d'objets pour SnapMirror active sync pour NAS
+ a| 
+SnapMirror active sync pour NAS augmente le nombre de volumes pris en charge à 600 pour les plateformes AFX (4 x 4).
+
+
+
+ a| 
+Découvrez la reprise après sinistre synchrone SnapMirror
+ a| 
+SnapMirror synchrone augmente le nombre d'opérations de réplication à 600 pour les plateformes AFX.
+
+
+
+ a| 
+Reprise après sinistre SVM améliorée
+ a| 
+ONTAP 9.20.1 améliore la reprise après sinistre des SVM en autorisant la modification de certains attributs de volume sur les volumes de destination SVM-DR via les flux de travail standard de modification de volume avec privilèges d’administrateur, réduisant ainsi le recours à des procédures nécessitant l’assistance du support. Cette version étend également la prise en charge optionnelle de la resynchronisation rapide SVM-DR aux constituants FlexGroup, aidant les SVM de grande taille dotés de FlexGroup à retrouver plus rapidement un état protégé après une répétition de reprise après sinistre, une resynchronisation ou des flux de travail de resynchronisation inversée.
+
+
+
+ a| 
+SnapMirror restauration sur place dans le cloud vers le volume source d'origine
+ a| 
+SnapMirror cloud prend en charge les opérations de restauration sur place pour les volumes FlexVol, ce qui vous permet d'effectuer une opération de restauration d'un snapshot cloud directement vers le volume source d'origine. ONTAP sélectionne le snapshot commun le plus récent et effectue un transfert incrémentiel, ce qui réduit le temps de restauration.
+
+|===
+
+
+[[nas]]
+== NAS
+
+[cols="30%,70%"]
+|===
+| Mise à jour | Description 
+
+
+ a| 
+Implémenter la prise en charge de NormaliseNameInfo dans le protocole SMB de NetApp ONTAP afin de garantir la compatibilité et les performances avec les clients Windows
+ a| 
+Les clients Windows peuvent récupérer les noms canoniques des fichiers et répertoires en une seule requête, ce qui réduit la latence d'ouverture des fichiers et améliore la compatibilité SMB pour les postes de travail, les applications et les serveurs de fichiers d'entreprise. ONTAP renvoie automatiquement les chemins canoniques des fichiers et répertoires ouverts, évitant ainsi les recherches par composant sur les clients Windows 11 24H2 et versions ultérieures, sans configuration supplémentaire.
+
+
+
+ a| 
+Prise en charge de l’UNMAP automatique avec VAAI-NAS pour permettre la récupération d’espace
+ a| 
+ONTAP prend en charge la récupération automatique d'espace pour les datastores NFS via le plug-in NFS NetApp pour VMware VAAI. Cela permet de récupérer de l'espace à partir des plages de blocs VMDK à provisionnement fin lorsque les hôtes VMware ESXi 9.0 ou version ultérieure effectuent des opérations UNMAP.
+
+
+
+ a| 
+Taille maximale des répertoires pour les volumes ONTAP FlexVol
+ a| 
+ONTAP améliore les performances des très grands répertoires contenant jusqu'à environ 25 millions de fichiers en prenant en charge des tailles de répertoire allant jusqu'à 4 Go. Les clients exécutant des charges de travail générant un nombre extrêmement élevé de fichiers dans un seul répertoire, comme l'entraînement de l'IA, peuvent en bénéficier en évitant les pertes de performances auparavant constatées avec les grands répertoires. Il améliore également la résilience en garantissant que les répertoires restent entièrement indexés après un basculement de protection des données, de sorte que les copies répliquées offrent de bonnes performances même lorsqu'une relation SnapMirror est rompue. Cette fonctionnalité est disponible avec les systèmes de stockage AFX et peut être activée sur chaque volume selon les besoins.
+
+
+
+ a| 
+Prise en charge automatique de la conversion SID vers ID UNIX
+ a| 
+ONTAP introduit la prise en charge de la conversion automatique des SID en identifiants UNIX pour les SVM connectés à LDAP afin de générer et d’inverser les UID/GID POSIX à partir des SID Windows. Cela élimine la nécessité de gérer manuellement les attributs uidNumber/gidNumber dans Active Directory, réduisant la charge administrative et contribuant à garantir un accès aux fichiers cohérent sur NFS et SMB. Cette fonctionnalité alignée sur les pratiques du secteur est particulièrement utile pour les clients qui migrent de grands réseaux depuis des plateformes NAS basées sur SSSD et qui souhaitent préserver la cohérence du mappage des identités. Cette fonctionnalité est désactivée par défaut et configurée par SVM.
+
+|===
+
+
+[[networking]]
+== Réseautique
+
+[cols="30%,70%"]
+|===
+| Mise à jour | Description 
+
+
+| link:../administer/additional-ontap-svm.html["Étendre FPolicy à NFS 4.2"]  a| 
+FPolicy s'étend à NFS 4.2 pour assurer la surveillance de l'activité des fichiers et l'application des politiques à la dernière version du protocole NFS prise en charge par ONTAP. FPolicy surveille les événements d'accès aux fichiers NFSv4.2 afin de prendre en charge les cas d'utilisation liés à l'audit, à la conformité et à la cyber-résilience. La surveillance avancée des attributs de sécurité offre une protection des données et une classification renforcées. La prise en charge du NFS étiqueté permet des réponses pilotées par des politiques aux modifications des étiquettes de sécurité pour les environnements de données sensibles à la conformité et classifiées. Utilisez cette fonctionnalité pour renforcer l'audit, la conformité et la protection contre les ransomwares.
+
+|===
+
+
+[[s3-object-storage]]
+== stockage d'objets S3
+
+[cols="30%,70%"]
+|===
+| Mise à jour | Description 
+
+
+| link:../administer/additional-ontap-svm.html["FPolicy pour le stockage d'objets S3"]  a| 
+FPolicy assure la surveillance de la sécurité des flux de travail des objets S3. Ce cadre FPolicy unifié pour le stockage de fichiers et d'objets simplifie les opérations de sécurité dans les environnements de données hybrides. FPolicy pour les objets S3 offre une visibilité sur le cycle de vie des objets afin de surveiller leur création, leur suppression et les modifications des balises de métadonnées pour répondre aux exigences de sécurité, de conformité et d'audit. Cette fonctionnalité assure une surveillance non perturbatrice sans impact sur les performances.
+
+
+
+ a| 
+Dimensionnement flexible des compartiments S3
+ a| 
+ONTAP prend en charge une taille par défaut configurable pour les nouveaux compartiments S3. Cela permet de réduire les redimensionnements manuels lorsque des applications créent des compartiments via l'API S3 sans spécifier de capacité. Si aucune taille par défaut n'est configurée, le comportement lors de la création d'un compartiment reste inchangé.
+
+
+
+ a| 
+Autoriser les compartiments NAS S3 OnTAP sur FlexCache avec origine FlexVol
+ a| 
+Les compartiments NAS S3 sur des volumes FlexCache avec des origines FlexVol sont pris en charge à partir de ONTAP 9.20.1. Les opérations S3 sur un seul objet (PUT, GET, DELETE, HEAD, LIST) sont prises en charge. Les téléchargements partitionnés ne sont pas pris en charge, car les volumes FlexVol sous-jacents ne prennent pas en charge la distribution granulaire des données.
+
+
+
+ a| 
+Prise en charge de la copie d'objets pour les compartiments NAS S3 sur les volumes FC avec origine FG
+ a| 
+À partir de ONTAP 9.20.1, les compartiments NAS S3 sur des volumes FlexCache prennent en charge les opérations de copie d’objets côté serveur à l’aide des API S3 CopyObject et UploadPartCopy. Vous pouvez copier des objets dans le même compartiment NAS FlexCache ou depuis un compartiment NAS S3 reposant sur un volume FlexGroup vers un compartiment NAS FlexCache.
+
+
+
+ a| 
+Prise en charge initiale de la somme de contrôle S3
+ a| 
+ONTAP S3 prend en charge les sommes de contrôle CRC-64NVME compatibles AWS pour les compartiments NAS S3. Lorsqu'un client S3 fournit des informations de somme de contrôle pour les opérations de chargement et multipart prises en charge, ONTAP valide et stocke la somme de contrôle et renvoie les informations de somme de contrôle pour les requêtes GET et HEAD prises en charge.
+
+|===
+
+
+[[san]]
+== SAN
+
+[cols="30%,70%"]
+|===
+| Mise à jour | Description 
+
+
+ a| 
+Prise en charge de performances améliorées après la migration de données d'un système AFF ou FAS vers un système AFX
+ a| 
+À partir d'ONTAP 9.20.1, ONTAP réduit la latence de lecture supplémentaire et l'utilisation du processeur qui peuvent survenir après la migration des données d'un système AFF ou FAS vers un système AFX.
+
+|===
+
+
+[[security]]
+== Sécurité
+
+[cols="30%,70%"]
+|===
+| Mise à jour | Description 
+
+
+ a| 
+Contrôles améliorés pour les politiques de réponse aux instantanés ARP/AI
+ a| 
+Vous pouvez configurer la stratégie de réponse aux instantanés ARP/AI au niveau du SVM ou du volume afin de contrôler si ARP/AI crée des instantanés lorsqu'il détecte une activité anormale. Trois stratégies sont disponibles : `alert-with-proactive-and-periodic-snapshot` (par défaut, conserve le comportement existant), `alert-with-proactive-snapshot` (instantanés d'attaque uniquement, aucun instantané périodique) et `alert-only` (alertes et journaux d'événements uniquement, aucun instantané créé). Après une mise à niveau vers la version 9.20.1, le nombre maximal d'instantanés périodiques par défaut passe de 6 à 2 et la période de conservation par défaut passe de 12 à 7 heures, sauf si ces options au niveau du nœud ont été modifiées précédemment. Reportez-vous à https://docs.netapp.com/us-en/ontap/anti-ransomware/modify-snapshot-options-arpai.html["Contrôles améliorés pour les politiques de réponse aux instantanés ARP/AI"^] pour plus d'informations.
+
+
+
+ a| 
+Améliorations clés du flux de travail de gestion des SVM de données
+ a| 
+Lorsque vous activez un gestionnaire de clés externe sur une SVM de données, ONTAP peut migrer automatiquement les clés de chiffrement de volume de cette SVM du gestionnaire de clés à portée d’administration vers le nouveau gestionnaire de clés de la SVM de données. Cela simplifie la transition vers la gestion externe des clés et supprime la nécessité d’une étape de migration manuelle distincte dans le flux de travail standard.
+
+
+
+ a| 
+Prise en charge des groupes IdP, AD et LDAP en tant qu'approbateurs MAV
+ a| 
+Les groupes d'approbation MAV peuvent inclure des groupes de fournisseur d'identité (IdP), d'Active Directory (AD) et de LDAP (nsswitch) en tant qu'approbateurs, en plus des administrateurs individuels. Les types de groupes pris en charge incluent Entra ID, ADFS, les groupes de domaine AD et les groupes LDAP. L'ajout ou la suppression d'utilisateurs dans l'annuaire IdP, AD ou LDAP ne nécessite aucune modification de la configuration MAV. Les modifications apportées à l'appartenance d'un utilisateur à un groupe prennent effet après une nouvelle authentification lors de sa prochaine connexion. Vous pouvez utiliser la commande security multi-admin-verify registered-operations show pour afficher toutes les opérations protégeables par MAV disponibles sur le cluster actuel.
+
+
+
+ a| 
+Prise en charge de l'authentification SNMPv3 SHA-512
+ a| 
+ONTAP prend en charge l'authentification SHA-512 pour les utilisateurs SNMPv3. Cette amélioration vous permet d'utiliser une authentification SNMPv3 plus robuste pour les clients SNMP externes et pour la surveillance des commutateurs, y compris ceux qui nécessitent l'authentification SHA-512. Pour plus d'informations, consultez les sections « Configurer les utilisateurs SNMPv3 dans un cluster ONTAP » et « Configurer SNMPv3 pour la surveillance de l'état des commutateurs Ethernet ».
+
+Consultez  https://docs.netapp.com/us-en/ontap-systems-switches/switch-cshm/config-snmpv3.html["Configurer SNMPv3 pour le contrôle de l'état du commutateur Ethernet"^] pour plus d'informations.
+
+|===
+
+
+[[storage-efficiency]]
+== efficacité de stockage
+
+[cols="30%,70%"]
+|===
+| Mise à jour | Description 
+
+
+ a| 
+Optimisation du planificateur de déduplication automatique (ADS)
+ a| 
+ONTAP améliore les performances d'ADS (Automatic Dedupe Scheduler), permettant un plus grand nombre de sessions de déduplication simultanées par nœud, ainsi qu'une limitation plus intelligente et plus ciblée afin de mieux équilibrer les E/S client. L'activité de déduplication sur les volumes DP (issue des transferts SnapMirror) et les sessions de déduplication globale sont gérées parallèlement à la déduplication classique des volumes, ce qui réduit les conflits et la croissance des métadonnées. Vous pouvez ainsi bénéficier de gains d'efficacité du stockage, en particulier dans le cadre de charges de travail mixtes, sans aucune modification de configuration. Cette fonctionnalité est activée par défaut et disponible sur les systèmes de stockage AFX.
+
+|===
+
+
+[[storage-resource-management]]
+== Gestion des ressources de stockage
+
+[cols="30%,70%"]
+|===
+| Mise à jour | Description 
+
+
+ a| 
+Prise en charge d’entreprise AFX à 32 nœuds
+ a| 
+Vous pouvez déployer des clusters ONTAP AFX à pleine échelle de 32 nœuds avec une prise en charge complète des fonctionnalités d'entreprise, offrant des capacités comparables à celles qui n'étaient auparavant disponibles qu'avec des déploiements AFX de plus petite taille. Cela permet aux clients d'entreprise, en particulier ceux qui exécutent des pipelines de données et d'entraînement IA/ML, de créer des clusters de stockage plus grands et plus denses sans sacrifier des services de données d'entreprise tels que la hiérarchisation, la protection des données, les snapshots et la résilience. La prise en charge complète des protocoles NAS et objet, y compris NFS, SMB, S3, FlexGroup et FlexCache, a été validée à cette échelle, ainsi que les workflows de haute disponibilité et de reprise, afin de garantir un fonctionnement fiable à mesure que vos déploiements AFX se développent.
+
+
+
+ a| 
+Hiérarchisation de FabricPool
+ a| 
+FabricPool est une fonctionnalité ONTAP qui déplace les données entre un niveau local haute performance et un niveau cloud ou de capacité distant à moindre coût en fonction de l’activité des données. FabricPool a été officiellement étendue au système de stockage AFX à partir de ONTAP 9.20.1 et est également disponible avec 9.19.1 P3. Elle permet une mise à l’échelle des données beaucoup plus importante pour prendre en charge les charges de travail gourmandes en données. Bien que l’implémentation AFX introduise plusieurs modifications architecturales, les caractéristiques fondamentales de cette fonctionnalité ONTAP restent les mêmes.
+
+
+
+ a| 
+FSA - Temps d’accès précis au répertoire
+ a| 
+File System Analytics et la navigation dans System Manager File System Explorer préservent les métadonnées d'heure d'accès aux répertoires (atime). Cela permet de maintenir des valeurs atime précises pour les flux de travail d'archivage, de hiérarchisation, de conformité et de cycle de vie des données.
+
+
+
+ a| 
+FlexCache Métriques de volume
+ a| 
+Les métriques du volume FlexCache indiquent la quantité de données et de métadonnées échangées entre un volume FlexCache et son volume d'origine. Deux nouvelles propriétés ont été ajoutées aux points de terminaison REST ONTAP existants de statistiques et de métriques de volume, qui offrent une visibilité sur le transfert de données de FlexCache vers l'origine et de l'origine vers FlexCache. Les compteurs sont collectés automatiquement, sans configuration requise ; ils sont utiles pour la planification de la capacité, l'analyse des performances, le dépannage du réseau et l'analyse de refacturation. Cette fonctionnalité nécessite ONTAP 9.20 ou une version ultérieure sur les nœuds FlexCache et d'origine. Consultez la documentation d'automatisation ONTAP pour plus d'informations.
+
+
+
+ a| 
+Rééquilibrage intra-cluster
+ a| 
+ONTAP introduit deux nouvelles fonctionnalités de placement équilibré pour contribuer à maintenir des performances optimales des clusters, avec un minimum d'effort administratif, à mesure que vos charges de travail et la capacité du cluster évoluent. Le contrôle du placement au moment du provisionnement permet aux clients d'indiquer, via l'API REST, si les performances ou l'espace doivent être prioritaires lors du placement d'un nouveau volume. Le rééquilibrage des performances de l'espace (SPR) est un processus d'arrière-plan qui recherche en permanence l'apparition de points chauds de performances ou une pression sur l'espace des agrégats dans l'ensemble du cluster. Selon le mode configuré, SPR recommande soit des déplacements correctifs de volumes via des notifications EMS, soit effectue automatiquement ces déplacements à l'aide des opérations ONTAP standard et sans interruption de déplacement de volumes. Pour plus d'informations, consultez la documentation sur l'automatisation d'ONTAP.
+
+
+
+ a| 
+Prise en charge de la suppression des compartiments ONTAP S3 contenant des objets
+ a| 
+Les administrateurs peuvent planifier la suppression des compartiments contenant des objets lorsqu’ils utilisent une fenêtre de récupération configurable basée sur la période de rétention. Cela permet de récupérer les compartiments avant l’expiration de la période de rétention. Cette fonctionnalité réduit l’arriéré d’expiration et permet de réutiliser plus rapidement la capacité pour les charges de travail à forte rotation.
+
+
+
+ a| 
+Prise en charge de la migration SVM des compartiments NAS S3
+ a| 
+ONTAP 9.20.1 prend en charge la migration des SVM pour les SVM qui hébergent des compartiments NAS S3 sur des volumes FlexVol, permettant aux administrateurs de migrer les SVM sans supprimer au préalable la configuration NAS S3.
+
+
+
+ a| 
+Calculer l'espace récupérable sur les volumes FlexGroup
+ a| 
+ONTAP prend en charge le calcul de l'espace récupérable avant la suppression des instantanés sur les volumes FlexGroup.
+
+
+
+ a| 
+Amélioration des performances pour la suppression asynchrone
+ a| 
+ONTAP améliore les performances de suppression asynchrone et accélère la récupération d'espace pour les clients NAS/SMB. Contactez votre NetApp représentant pour plus d'informations.
+
+
+
+ a| 
+Provisionnement automatique de volumes FlexGroup haute performance
+ a| 
+ONTAP simplifie le provisionnement de FlexGroup grâce à des profils de stockage qui permettent aux clients de choisir un container de données équilibré ou hautes performances pour leurs charges de travail, réduisant ainsi la nécessité pour les administrateurs de configurer et de dimensionner manuellement les volumes constitutifs pour répondre aux exigences de performance.
+
+
+
+ a| 
+Prise en charge NVFAIL avec FlexCache
+ a| 
+Vous pouvez créer des relations FlexCache® avec des volumes source compatibles NVFAIL. Vous pouvez également activer NVFAIL sur des volumes cache, indépendamment des volumes source. Sur les volumes source ou cache où un incident NVFAIL s'est produit, ONTAP bloque la lecture ou la modification des données tout en préservant la réécriture des données modifiées en cache, et les opérations d'E/S normales reprennent après la récupération.
+
+|===
+
+
+[[system-manager]]
+== Gestionnaire de système
+
+[cols="30%,70%"]
+|===
+| Mise à jour | Description 
+
+
+ a| 
+Prise en charge des alertes d'expiration des certificats et des mots de passe utilisateur
+ a| 
+System Manager affiche une alerte d’état de santé sur le tableau de bord 30 jours avant l’expiration d’un certificat de cluster ou de machine virtuelle de stockage (SVM), puis la met à jour quotidiennement avec le nombre de jours restants avant l’expiration.
+
+De plus, si le rôle associé à un compte utilisateur est configuré pour les alertes d'expiration du mot de passe, l'utilisateur reçoit une bannière d'alerte en haut de la page dans System Manager immédiatement après sa connexion, à partir de 14 jours avant l'expiration du mot de passe. L'alerte est mise à jour chaque fois que l'utilisateur se connecte pour afficher le nombre de jours restants avant l'expiration du mot de passe. Vous pouvez configurer les alertes d'expiration lorsque vous ajoutez ou modifiez un rôle d'administrateur.
+
+
+
+ a| 
+Prise en charge d’alertes AutoSupport supplémentaires
+ a| 
+System Manager affiche de nouvelles alertes AutoSupport qui peuvent vous aider à résoudre les problèmes de configuration de AutoSupport.
+
+|===
