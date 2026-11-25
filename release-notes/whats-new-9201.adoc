@@ -17,7 +17,7 @@ summary: Découvrez les nouvelles fonctionnalités incluses dans ONTAP 9.20.1 et
 Découvrez les nouvelles fonctionnalités incluses dans ONTAP 9.20.1 et disponibles avec votre système de stockage AFX.
 
 
-NOTE: Plusieurs nouvelles fonctionnalités sont disponibles pour AFX avec ONTAP 9.20.1. Certaines d’entre elles sont spécifiques à AFX, tandis que beaucoup d’autres sont issues d’une base de produits commune partagée. En plus d’examiner les fonctionnalités AFX décrites ci-dessous, vous devriez également consulter https://docs.netapp.com/us-en/ontap/release-notes/whats-new-9201.html["Nouveautés d'ONTAP 9.20.1"^].
+NOTE: Plusieurs nouvelles fonctionnalités sont disponibles pour AFX avec ONTAP 9.20.1. Certaines d’entre elles sont spécifiques à AFX, tandis que beaucoup d’autres sont issues d’une base de produits commune partagée. En plus d’examiner les fonctionnalités AFX décrites ci-dessous, vous devriez également consulter https://docs.netapp.com/us-en/ontap/release-notes/index.html["Nouveautés d'ONTAP 9.20.1"^].
 
 
 
