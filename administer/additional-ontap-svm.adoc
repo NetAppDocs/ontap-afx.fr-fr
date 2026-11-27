@@ -132,7 +132,7 @@ FPolicy est un framework de notification d'accès aux fichiers utilisé pour sur
 
 En savoir plus https://docs.netapp.com/us-en/ontap/nas-audit/supported-file-operation-filter-fpolicy-nfsv4-concept.html["combinaisons d’opérations sur les fichiers et de filtres prises en charge qu’ONTAP FPolicy surveille pour NFSv4"^].
 
-En savoir plus https://docs.netapp.com/us-en/ontap/nas-audit/supported-file-operation-filter-fpolicy-s3-concept.html["combinaisons d'opérations sur les fichiers et de filtres prises en charge que FPolicy peut surveiller pour S3"^].
+En savoir plus https://docs.netapp.com/us-en/ontap/nas-audit/supported-file-operation-filter-fpolicy-s3.html["combinaisons d'opérations sur les fichiers et de filtres prises en charge que FPolicy peut surveiller pour S3"^].
 
 
 
