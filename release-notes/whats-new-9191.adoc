@@ -147,6 +147,11 @@ Vous pouvez décharger le chiffrement et le déchiffrement Transport Layer Secur
 | Mise à jour | Description 
 
 
+| Prise en charge d’entreprise AFX à 32 nœuds  a| 
+Vous pouvez déployer des clusters ONTAP AFX à une échelle de 32 nœuds avec une prise en charge complète des fonctionnalités d'entreprise, offrant les mêmes capacités qui n'étaient auparavant disponibles qu'avec des déploiements AFX de plus petite taille. Cela permet aux entreprises clientes, en particulier celles qui exécutent des pipelines de données et d'entraînement IA/ML, de créer des clusters de stockage plus grands et plus denses sans sacrifier les services de données d'entreprise. AFX hérite de l'ensemble des fonctionnalités applicables de la version unifiée d'ONTAP, telles que le tiering, la protection des données, les snapshots et la résilience. La prise en charge des protocoles NAS et objet (notamment NFS, SMB, S3, FlexGroup et FlexCache®) a été validée à cette échelle, ainsi que les flux de travail haute disponibilité et de restauration, afin de garantir un fonctionnement fiable à mesure que vos déploiements AFX se développent.
+
+
+
 | link:../administer/monitor-cluster-performance.html["Le gestionnaire système prend en charge les détails de capacité de la zone de disponibilité du stockage."]  a| 
 Vous pouvez consulter les détails de capacité de votre zone de disponibilité de stockage, notamment les seuils d'espace, l'espace consommé par les instantanés et la réduction des données dans System Manager. Vous pouvez également définir les seuils d'utilisation de l'espace, c'est-à-dire le pourcentage à partir duquel vous souhaitez que ONTAP génère des alertes d'avertissement et des alertes critiques.
 
